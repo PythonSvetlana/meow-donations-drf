@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мяу-мяу — Платформа помощи питомцам</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #F28B7D;
+            --coral-hover: #e57768;
+            --coral-light: #FFF3F1;
+            --teal: #5EB3B5;
+            --teal-light: #EBF6F6;
+            --bg-main: #FFFFFF;
+            --bg-card: #F6F7F9;
+            --text-dark: #22252A;
+            --text-muted: #7A828E;
+            --border-light: #E6E9EF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка в стиле референса */
+        header {
+            border-bottom: 1px solid var(--border-light);
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            gap: 20px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-box img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-text-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--text-dark);
+            letter-spacing: -0.3px;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.2;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 360px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 9px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-coral {
+            background: var(--coral);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-coral:hover {
+            background: var(--coral-hover);
+        }
+
+        .btn-outline-teal {
+            background: #fff;
+            color: var(--teal);
+            border: 1px solid var(--teal);
+            padding: 10px 22px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-outline-teal:hover {
+            background: var(--teal-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            padding: 10px 0;
+            border-top: 1px solid #F2F4F7;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--coral);
+        }
+
+        /* Hero баннер */
+        .hero-banner {
+            margin: 28px 0 50px;
+            background: linear-gradient(105deg, #F6F7F9 0%, #EEF4F5 55%, #FCECE8 100%);
+            border-radius: 24px;
+            padding: 44px 48px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-kicker {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .handwritten-title {
+            font-family: 'Caveat', cursive;
+            font-size: 46px;
+            font-weight: 700;
+            color: var(--coral);
+            line-height: 1.05;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .handwritten-underline {
+            display: block;
+            width: 240px;
+            height: 12px;
+            margin-top: -4px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 440px;
+            margin-bottom: 24px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hero-mini-cards {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .mini-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            min-width: 130px;
+        }
+
+        .mini-card span {
+            display: block;
+            color: var(--teal);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-visual img {
+            max-width: 260px;
+            max-height: 260px;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 24px rgba(0,0,0,0.06));
+        }
+
+        /* Заголовки секций */
+        .section-header {
+            margin-bottom: 28px;
+        }
+
+        .section-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--coral);
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+
+        /* Сетка карточек сборов */
+        .collects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .collect-card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .collect-card:hover {
+            background: #fff;
+            box-shadow: 0 10px 28px rgba(34, 37, 42, 0.07);
+            transform: translateY(-3px);
+        }
+
+        .collect-card.active {
+            background: #fff;
+            border-color: var(--coral);
+            box-shadow: 0 10px 28px rgba(242, 139, 125, 0.18);
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .card-badge-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--teal);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .collect-card.active .card-badge-icon {
+            background: var(--coral);
+        }
+
+        .card-occasion-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--teal);
+            background: var(--teal-light);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card-img-wrap {
+            background: #fff;
+            border-radius: 14px;
+            height: 135px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .card-img-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+
+        .card-stats {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #E2E6EC;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--teal);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .collect-card.active .progress-bar-fill {
+            background: var(--coral);
+        }
+
+        /* Эмпатичный текстовый блок для аудитории */
+        .empathy-box {
+            background: var(--coral-light);
+            border-radius: 20px;
+            padding: 26px 32px;
+            margin-bottom: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .empathy-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            max-width: 720px;
+            line-height: 1.6;
+        }
+
+        .empathy-handwriting {
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            color: var(--coral);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Блок пожертвования */
+        .donation-wrapper {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            margin-bottom: 60px;
+            align-items: start;
+        }
+
+        .donation-card {
+            background: var(--bg-card);
+            border-radius: 22px;
+            padding: 32px;
+        }
+
+        .selected-collect-banner {
+            background: #fff;
+            padding: 14px 18px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            border-left: 4px solid var(--coral);
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--text-muted);
+        }
+
+        .type-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .toggle-btn {
+            padding: 12px;
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            border-color: var(--teal);
+            background: var(--teal-light);
+            color: var(--teal);
+        }
+
+        .amounts-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .amount-btn, .amount-input {
+            padding: 12px 6px;
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            width: 100%;
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+
+        .amount-btn.active {
+            border-color: var(--coral);
+            background: var(--coral);
+            color: #fff;
+        }
+
+        .inputs-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .text-input {
+            padding: 13px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            font-size: 13px;
+            width: 100%;
+            background: #fff;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--teal);
+        }
+
+        .checkbox-group {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--coral);
+            color: #fff;
+            border: none;
+            border-radius: 26px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--coral-hover);
+        }
+
+        /* Лента пожертвований справа */
+        .feed-card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            padding: 26px;
+        }
+
+        .feed-title {
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .feed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #F2F4F7;
+            font-size: 13px;
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        .feed-amount {
+            font-weight: 700;
+            color: var(--teal);
+            background: var(--teal-light);
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 12px;
+        }
+
+        .feed-date {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 860px) {
+            .hero-banner {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+            .donation-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .amounts-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .inputs-row {
+                grid-template-columns: 1fr;
+            }
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="header-top">
+            <a href="#" class="logo-box">
+                <img src="/media/covers/img8.png" alt="Мяу-мяу" onerror="this.style.display='none'">
+                <div class="logo-text-wrap">
+                    <span class="logo-title">Мяу-мяу</span>
+                    <span class="logo-sub">Единая платформа<br>помощи питомцам</span>
+                </div>
+            </a>
+
+            <div class="search-bar">
+                <span>🔍</span>
+                <input type="text" placeholder="Поиск по сборам и приютам..." onkeyup="filterCollects(this.value)">
+            </div>
+
+            <div class="header-actions">
+                <a href="#donate-form" class="btn-coral">♡ Помочь</a>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <a href="#collects">Активные сборы</a>
+            <a href="#donate-form">Помочь финансово</a>
+            <a href="/swagger/" target="_blank">API Документация</a>
+            <a href="/admin/" target="_blank">Управление</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero-banner">
+        <div>
+            <div class="hero-kicker">Единая платформа помощи животным</div>
+            <div class="handwritten-title">
+                Помогать просто! ♡
+                <svg class="handwritten-underline" viewBox="0 0 240 12" fill="none">
+                    <path d="M2 9C65 3 175 2 238 8" stroke="#F28B7D" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <p class="hero-desc">
+                Объединяем неравнодушных людей, волонтёров и приюты, чтобы у каждого хвостатого друга была полная миска, лечение и тёплый дом.
+            </p>
+            <div class="hero-buttons">
+                <a href="#donate-form" class="btn-coral">Помочь финансово</a>
+                <a href="#collects" class="btn-outline-teal">Выбрать сбор</a>
+            </div>
+            <div class="hero-mini-cards">
+                <div class="mini-card"><span>01</span>Корм и уход</div>
+                <div class="mini-card"><span>02</span>Лечение и защита</div>
+                <div class="mini-card"><span>03</span>Поиск семьи</div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="/media/covers/hero_cat.png" alt="Помощь питомцам" onerror="this.style.display='none'">
+        </div>
+    </section>
+
+    <section id="collects">
+        <div class="section-header">
+            <div class="section-eyebrow">Как можно помочь</div>
+            <h2 class="section-title">Помочь можно за несколько минут</h2>
+        </div>
+
+        <div class="collects-grid" id="collects-grid"></div>
+    </section>
+
+    <div class="empathy-box">
+        <p class="empathy-text">
+            Для тех, кого предали на улице, вы — единственный взрослый, на которого можно положиться. Регулярная поддержка превращает случайное спасение в надёжный дом, где каждый хвостик знает, что завтра его снова накормят и защитят.
+        </p>
+        <div class="empathy-handwriting">Помогать может каждый! ♡</div>
+    </div>
+
+    <section class="donation-wrapper" id="donate-form">
+        <div class="donation-card">
+            <div class="section-header" style="margin-bottom: 18px;">
+                <div class="section-eyebrow">Финансовое участие</div>
+                <h2 class="section-title" style="font-size: 20px;">Сделать пожертвование</h2>
+            </div>
+
+            <div class="selected-collect-banner" id="selected-collect-name">
+                Выбранный сбор: загрузка...
+            </div>
+
+            <span class="form-label">Периодичность</span>
+            <div class="type-toggle">
+                <button type="button" class="toggle-btn" onclick="selectType(this)">ЕЖЕМЕСЯЧНО</button>
+                <button type="button" class="toggle-btn active" onclick="selectType(this)">РАЗОВО</button>
+            </div>
+
+            <span class="form-label">Сумма поддержки</span>
+            <div class="amounts-grid">
+                <button type="button" class="amount-btn active" onclick="selectAmount(300, this)">300 ₽</button>
+                <button type="button" class="amount-btn" onclick="selectAmount(500, this)">500 ₽</button>
+                <button type="button" class="amount-btn" onclick="selectAmount(1000, this)">1 000 ₽</button>
+                <button type="button" class="amount-btn" onclick="selectAmount(3000, this)">3 000 ₽</button>
+                <input type="number" class="amount-input" id="custom-amount" placeholder="Другая" oninput="setCustomAmount(this.value)">
+            </div>
+
+            <span class="form-label">Ваши контакты (для отчёта и квитанции)</span>
+            <div class="inputs-row">
+                <input type="email" id="donor-email" class="text-input" placeholder="Ваш email" required>
+                <input type="text" id="donor-name" class="text-input" placeholder="Имя и фамилия" required>
+            </div>
+
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="agree-offer" checked> Соглашаюсь с условиями оферты</label>
+                <label><input type="checkbox" id="agree-pd" checked> Соглашаюсь на обработку персональных данных</label>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="submitDonation()">Помочь финансово →</button>
+        </div>
+
+        <div class="feed-card">
+            <h3 class="feed-title">Последние поступления</h3>
+            <div id="payments-feed"></div>
+        </div>
+    </section>
+</main>
+
+<script>
+    let collectsData = [];
+    let selectedCollectId = null;
+    let selectedAmount = 300;
+
+    async function loadCollects() {
+        try {
+            const res = await fetch('/api/collects/');
+            collectsData = await res.json();
+            renderCollects(collectsData);
+
+            if (collectsData.length > 0 && !selectedCollectId) {
+                chooseCollect(collectsData[0].id);
+            } else if (selectedCollectId) {
+                chooseCollect(selectedCollectId);
+            }
+        } catch (err) {
+            console.error('Ошибка загрузки сборов:', err);
+        }
+    }
+
+    function filterCollects(query) {
+        const q = query.toLowerCase().trim();
+        const filtered = collectsData.filter(item =>
+            item.title.toLowerCase().includes(q) ||
+            item.occasion_display.toLowerCase().includes(q)
+        );
+        renderCollects(filtered);
+    }
+
+    function renderCollects(items) {
+        const container = document.getElementById('collects-grid');
+        if (!container) return;
+        container.innerHTML = '';
+
+        items.forEach((item, index) => {
+            const current = Number(item.current_amount);
+            const target = item.target_amount ? Number(item.target_amount) : null;
+            const percent = target ? Math.min(100, Math.round((current / target) * 100)) : 100;
+
+            const targetText = target
+                ? `Собрано ${current.toLocaleString()} из ${target.toLocaleString()} ₽`
+                : `Собрано ${current.toLocaleString()} ₽ (бессрочный сбор)`;
+
+            const card = document.createElement('div');
+            card.className = `collect-card ${item.id === selectedCollectId ? 'active' : ''}`;
+            card.onclick = () => chooseCollect(item.id);
+
+            card.innerHTML = `
+                <div>
+                    <div class="card-top-row">
+                        <div class="card-badge-icon">${index + 1}</div>
+                        <span class="card-occasion-tag">${item.occasion_display}</span>
+                    </div>
+                    <div class="card-img-wrap">
+                        <img src="${item.cover || ''}" alt="${item.title}">
+                    </div>
+                    <div class="card-title">${item.title}</div>
+                </div>
+                <div>
+                    <div class="card-stats">${targetText}</div>
+                    <div class="card-stats" style="margin-top:2px;">Участников: <strong>${item.donors_count}</strong></div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+
+    function chooseCollect(id) {
+        selectedCollectId = id;
+        const collect = collectsData.find(c => c.id === id);
+        if (!collect) return;
+
+        const labelText = collect.title.toLowerCase() === collect.occasion_display.toLowerCase()
+            ? `Цель сбора: ${collect.title}`
+            : `Цель сбора: ${collect.title} (${collect.occasion_display})`;
+
+        document.getElementById('selected-collect-name').innerText = labelText;
+
+        renderCollects(collectsData);
+        renderFeed(collect.payments || []);
+    }
+
+    function renderFeed(payments) {
+        const feed = document.getElementById('payments-feed');
+        if (!feed) return;
+
+        if (!payments.length) {
+            feed.innerHTML = '<p style="color:#7A828E; font-size:13px;">Пока нет пожертвований. Станьте первым!</p>';
+            return;
+        }
+
+        feed.innerHTML = payments.slice(0, 10).map(p => {
+            const date = new Date(p.created_at).toLocaleString('ru-RU', {
+                day: '2-digit',
+                month: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            return `
+                <div class="feed-item">
+                    <div>
+                        <strong>${p.donor_name}</strong>
+                        <div class="feed-date">${date}</div>
+                    </div>
+                    <div class="feed-amount">+ ${Number(p.amount).toLocaleString()} ₽</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function selectType(btn) {
+        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function selectAmount(val, btn) {
+        selectedAmount = val;
+        document.getElementById('custom-amount').value = '';
+        document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function setCustomAmount(val) {
+        if (val > 0) {
+            selectedAmount = Number(val);
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+        }
+    }
+
+    async function submitDonation() {
+        const email = document.getElementById('donor-email').value.trim();
+        const name = document.getElementById('donor-name').value.trim();
+
+        if (!email || !name || !selectedAmount || !selectedCollectId) {
+            alert('Пожалуйста, заполните имя, email и выберите сбор и сумму.');
+            return;
+        }
+
+        const response = await fetch('/api/payments/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                collect: selectedCollectId,
+                donor_name: name,
+                donor_email: email,
+                amount: selectedAmount
+            })
+        });
+
+        if (response.ok) {
+            alert('Спасибо! Ваше пожертвование принято, письмо отправлено на почту.');
+            document.getElementById('donor-name').value = '';
+            document.getElementById('donor-email').value = '';
+            await loadCollects();
+        } else {
+            const errData = await response.json();
+            alert('Ошибка при отправке платежа: ' + JSON.stringify(errData));
+        }
+    }
+
+    loadCollects();
+</script>
+</body>
+</html>
